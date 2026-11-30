@@ -4,7 +4,7 @@
 > Compatible with **Claude Code** · **OpenClaw** · **Codex** · **Hermes (gbrain)** and any agent that recognizes `SKILL.md` frontmatter.
 > Battle-tested with 60+ ETL create/refactor/repair operations + governance scans + custom chart injection debugging.
 
-[![Skill Version](https://img.shields.io/badge/skill-v3.5.3-blue)](./SKILL.md)
+[![Skill Version](https://img.shields.io/badge/skill-v3.5.4-blue)](./SKILL.md)
 [![GitHub Release](https://img.shields.io/github/v/release/maojiebc/majia-guanyuan?label=release&color=success)](https://github.com/maojiebc/majia-guanyuan/releases)
 [![skills.sh](https://skills.sh/b/maojiebc/majia-guanyuan)](https://skills.sh/maojiebc/majia-guanyuan)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -25,7 +25,7 @@
 ---
 
 
-**Compatibility update:** aligned with guancli 1.0.66 / guanskill 0.1.46. Inspect single-query request plans before fetching; use the official metric creation flow and reconcile uncertain results before retrying. Existing page schema files are preserved by default. See [compatibility notes](references/official-cli-compatibility.md).
+**Compatibility update:** aligned with guancli 1.0.66 / guanskill 0.1.47. Inspect single-query request plans before fetching; use the official metric creation flow and reconcile uncertain results before retrying. Existing page schema files are preserved by default. See [compatibility notes](references/official-cli-compatibility.md).
 
 **Independent extraction acceptance:** after chunked reading, verify planned coverage, non-overlap, actual row scope and file evidence locally; receive an acceptance report and source note. See the [guide](references/extraction-evidence.md) and [bounded real validation](docs/extraction-evidence-validation.md).
 
@@ -42,7 +42,7 @@ Two layers:
 - **💪 Battle-tested layer (the body of this skill)**: only the hard bones official DSL/commands can't reach — 3 pillars: ① **governance & engine traps** (Part B whole-warehouse ETL governance judgment + 10-category engine error manual + dual-source audit + B-17 full-chain rewrite) ② **front-end injection & publish state machine** (Part C custom chart injection debugging + Part C-12 HTML application dashboard descriptor patch + Part D v7 draft-release state-machine bypass + phoneLayout) ③ **reverse-engineering & methodology** (Part E SuperApp open-app reverse-engineering + AI-native ADS data-architecture methodology + restaurant BI formula library).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/maojiebc/majia-guanyuan/main/docs/architecture.png" alt="majia-guanyuan v3.5.3 · Majia Battle-Tested Edition architecture: official family routing layer (guancli 1.0.73 query / guanvis 0.1.63 card-build & publish & screenshot & live / guanetl 0.1.46 ETL / guanwf 0.1.843 dataflow / guands 0.1.41 data sources / guanmetric 0.1.24 metric writes, six components) + this skill's battle-tested layer 3 pillars — ① governance & engine traps (Part B whole-warehouse ETL governance judgment + 10-category engine error manual + dual-source field audit + B-17 full-chain rewrite/ExecPlan) ② front-end injection & publish state machine (Part C custom chart HTML/JS injection debugging + Part C-12 HTML application dashboard descriptor patch linking dataView + Part D v7 draft-release state-machine bypass + customChart autoBootstrap + mobile phoneLayout ZIP inject) ③ reverse-engineering & methodology (Part E SuperApp open-app reverse-engineering + legacy form compatibility + LLM bridge ILLEGAL_JSON_RES triple-path parsing + AI-native ADS design methodology + restaurant BI formulas playbook)" width="100%"/>
+  <img src="https://raw.githubusercontent.com/maojiebc/majia-guanyuan/main/docs/architecture.png" alt="majia-guanyuan v3.5.4 · Majia Battle-Tested Edition architecture: official family routing layer (guancli 1.0.77 query / guanvis 0.1.67 card-build & publish & screenshot & live / guanetl 0.1.47 ETL / guanwf 0.1.846 dataflow / guands 0.1.42 data sources / guanmetric 0.1.25 metric writes, six components) + this skill's battle-tested layer 3 pillars — ① governance & engine traps (Part B whole-warehouse ETL governance judgment + 10-category engine error manual + dual-source field audit + B-17 full-chain rewrite/ExecPlan) ② front-end injection & publish state machine (Part C custom chart HTML/JS injection debugging + Part C-12 HTML application dashboard descriptor patch linking dataView + Part D v7 draft-release state-machine bypass + customChart autoBootstrap + mobile phoneLayout ZIP inject) ③ reverse-engineering & methodology (Part E SuperApp open-app reverse-engineering + legacy form compatibility + LLM bridge ILLEGAL_JSON_RES triple-path parsing + AI-native ADS design methodology + restaurant BI formulas playbook)" width="100%"/>
 </p>
 
 | Layer | What you want | Goes to |
@@ -399,11 +399,12 @@ This skill stands on the shoulders of multiple predecessors and experience contr
 
 ## 📋 Version History
 
-**Latest: V3.5.3** (2026-11-23) — Aligns with official CLI 1.0.73 and clarifies metric ranking, unavailable acceleration settings, and nested-tab verification.
+**Latest: V3.5.4** (2026-11-30) — Aligns with official CLI 1.0.77 and updates how to read local analysis results, verify SQL fields, and check page publish settings.
+
+**V3.5.3** (2026-11-23) — Aligns with official CLI 1.0.73 and clarifies metric ranking, unavailable acceleration settings, and nested-tab verification.
 
 **V3.5.2** (2026-11-11) — Aligns official CLI1.0.72, exact local analysis plans, report field selection and metric snapshots. Includes a [synthetic offline example](examples/local-analysis-plan/README.md) with input-cap and output-protection checks.
 
-**V3.5.1** (2026-11-02) — Dataset parameter-default change detection and independent weekly compatibility delivery.
 
 
 

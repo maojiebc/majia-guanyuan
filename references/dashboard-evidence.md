@@ -14,6 +14,8 @@
 
 脚本只会调用 `guancli page get` 和 `guancli card preview`，不会新建、保存、删除、刷新或改权限。认证使用现有官方 profile；先用官方 `auth list --url <BI地址>` 确认环境，再传明确的 profile。验证第三方工具时，正式页面与数据集只作参考，产物保存在本地私有目录。
 
+验收发布设置时，另用官方 `guanvis page publish-status <pgId>` 核对页面 ID 和 `settings.desktop/mobile`，只接受 `status=verified`。实际用户能否访问、移动布局是否正确及默认筛选是否生效，分别用对应的已授权身份和页面证据核对。
+
 ## 实际操作
 
 前置：Python >= 3.9（标准库即可），已验证基线为 guancli 1.0.63。JSON 文件含真实配置、门店、筛选和数值，不能提交到公开仓库。下面 `dashboard-evidence/` 已被仓库和安装包排除；也可以使用仓库外的私有目录。
