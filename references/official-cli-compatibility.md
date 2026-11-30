@@ -1,20 +1,34 @@
 # 官方 CLI 更新兼容说明
 
-核验日期：2026-11-23（客户端日期）。适用于 majia-guanyuan v3.5.3。本轮核验官方发布包、随包 Skill 和隔离安装的命令帮助。
+核验日期：2026-11-30（客户端日期）。适用于 majia-guanyuan v3.5.4。本轮核验官方发布包、随包 Skill、隔离安装的命令帮助和本地合成分析结果。
 
 ## 当前版本与安装组合
 
 | 组件 | 上次审阅 | npm latest 及本次隔离安装 |
 |---|---|---|
-| guanskill | 0.1.55 | 0.1.56 |
-| guancli | 1.0.72 | 1.0.73 |
-| guanvis | 0.1.62 | 0.1.63 |
-| guanetl | 0.1.45 | 0.1.46 |
-| guanwf | 0.1.842 | 0.1.843 |
-| guands | 0.1.41 | 0.1.41 |
-| guanmetric | 0.1.23 | 0.1.24 |
+| guanskill | 0.1.56 | 0.1.60 |
+| guancli | 1.0.73 | 1.0.77 |
+| guanvis | 0.1.63 | 0.1.67 |
+| guanetl | 0.1.46 | 0.1.47 |
+| guanwf | 0.1.843 | 0.1.846 |
+| guands | 0.1.41 | 0.1.42 |
+| guanmetric | 0.1.24 | 0.1.25 |
 
-聚合包 0.1.56 固定的六个依赖与此表一致。机器基线见 [official-cli-baseline.json](official-cli-baseline.json)。官方变更记录见 [聚合包](https://unpkg.com/@guandata/guanskill@0.1.56/CHANGELOG.md)、[CLI](https://unpkg.com/@guandata/guancli@1.0.73/CHANGELOG.md)、[可视化](https://unpkg.com/@guandata/guanvis@0.1.63/CHANGELOG.md)、[ETL](https://unpkg.com/@guandata/guanetl@0.1.46/CHANGELOG.md)、[工作流](https://unpkg.com/@guandata/guanwf@0.1.843/CHANGELOG.md)和[指标](https://unpkg.com/@guandata/guanmetric@0.1.24/CHANGELOG.md)。
+聚合包 0.1.60 固定的六个依赖与 npm latest 一致。机器基线见 [official-cli-baseline.json](official-cli-baseline.json)。官方变更记录见 [聚合包](https://unpkg.com/@guandata/guanskill@0.1.60/CHANGELOG.md)、[CLI](https://unpkg.com/@guandata/guancli@1.0.77/CHANGELOG.md)、[可视化](https://unpkg.com/@guandata/guanvis@0.1.67/CHANGELOG.md)、[ETL](https://unpkg.com/@guandata/guanetl@0.1.47/CHANGELOG.md)、[工作流](https://unpkg.com/@guandata/guanwf@0.1.846/CHANGELOG.md)、[数据集](https://unpkg.com/@guandata/guands@0.1.42/CHANGELOG.md)和[指标](https://unpkg.com/@guandata/guanmetric@0.1.25/CHANGELOG.md)。
+
+## 2026-11-30 更新
+
+**本地分析的交付回执。** 1.0.77 实测旧计划仍可运行。新版成功回执是 `analysis-pipeline-delivery/v2`，从 `outputs[].resultFile` 按结果目录定位完整文件。旧脚本若依赖每项 `csvFile` 或 `markdownFile`，升级前需要改读回执和实际文件。结果文件仍使用 `analysis-pipeline/v1`，计算值保留字符串分数。格式化预览用于展示，核对 `rowCount` 与 `previewTruncated` 后再判断预览覆盖量。继续运算读取完整文件，实际文件名以回执为准。对已存在的结果目录，保持原有拒绝覆盖的行为。见[离线示例](../examples/local-analysis-plan/README.md)。
+
+**SQL 先核对可用字段。** 用 `guancli ds get <dsId> --brief -f json`，从 `sqlSchema` 读取 `tableName` 和 `columns[].sqlName`。`available=false` 时先核实各输入元数据和实际执行路径，尤其是混用直连与 Spark 或计算字段的别名不同时。字段 `fdType` 是 BI 声明类型，缺失则保留未知。每个输入单独核对，使用目标方言引用标识符。`--raw` 仍输出后端结构；显式把 SQL 结果写到新文件时要检查 JSON 结构、行数、范围和限制。文件写入成功只能证明收到了结果，SQL 直查权限和 5001 限制仍适用。
+
+**空指标卡与指标目标。** 1.0.76 起修复指标分析卡片预览和 CSV 导出误空。升级后要用原卡、原筛选核对字段和返回行；列信息无法解析或命令失败时保留错误，空结果也要核对筛选和数据范围。BI 8.4 起可按官方入口查询指标目标。确认生效的目标 ID、字段、期间、差值方向和 `target.diagnostics` 后使用服务端目标结果；达成率原始值 0.8 可显示 80%。目标管理、目标卡片绑定与读取结果分别核验。
+
+**页面发布开关。** 针对已知线上页面，用 `guanvis page publish-status <pgId>` 分别回读桌面、移动开关。仅核到正确 `pgId`、`status=verified` 和两个布尔值时记录开关，`unknown` 保留未知。权限和目录配置仍影响实际用户可见性，移动布局和筛选另核。已有 checkout 工程发布前保留时间快照，冲突时回查当前线上版本。
+
+**工作流和文件数据。** 发布或手动运行前，未物化的输出也按新建检查目标目录。同名冲突先核目录、输出身份、预期更新方式；仅在确有明确授权和实际绑定对象时保留已有数据集绑定。工作流的字段类型预检以实际引擎和节点输出为准，未知类型先核实。文件 `replace-data` 预检拒绝物理列增减、改名等结构差异，需另行确认结构迁移。工作流删除、指标目标管理和新卡配置只审阅官方入口，本轮保留原有操作和权限边界。
+
+复核范围为官方发布包、隔离 CLI 的帮助和随包 Skill、既有合成流水线的回执与精确结果。附属项目仍是 4.12.1 的同一主干提交。生产取数、页面发布、工作流执行和资源写入均未实测。
 
 ## 2026-11-23 更新
 
@@ -38,7 +52,7 @@
 
 completeInput:true只是声明；仍要独立确认期间、筛选、候选池、粒度和分页。`--validate`只验结构，不读数据；rowCount不符、offset非零或达到limit的表会拒绝计算。最多50个输入、合计32MiB，每个输入10000行，最多50步/10个输出，预览最多30行不等于完整结果行数。关联必须显式选键及NULL策略，不能让多对多匹配增行或用有值交集替代资格范围；concat保留重复实体，未匹配与除零保持null，不能补成0。
 
-pipeline输出独立的 `analysis-pipeline/v1`，计算值使用numerator/denominator字符串分数；原始标量保留类型。继续计算读取精确JSON，不反读舍入CSV/Markdown；percent消费未乘100的比例，unit只是标签，不替换原始单位或做换算。旧单步analyze和report仍是analysis/v1，不能因底层复用就称其全部改成精确分数。标准输入错误看结构化code，不匹配文案；I/O/超时/交付故障不能冒充参数错误。结果目录必须不存在，失败不交付成功回执；plan.json对外需映射授权路径，不公开私有目录。
+此处记录 1.0.72 的交付方式。新版本的回执按上文读取。完整结果沿用 `analysis-pipeline/v1`，计算值使用 numerator/denominator 字符串分数，原始标量保留类型。继续计算读取精确 JSON。percent 使用未乘 100 的比例，unit 是展示标签。单步 analyze 和 report 沿用自身的 analysis/v1 结果。输入错误查看结构化 code，I/O、超时和交付故障保留实际原因。结果目录必须不存在。对外交付 plan.json 时需映射授权路径。
 
 [合成离线示例](../examples/local-analysis-plan/README.md)实际得到Amount=3/10、Ratio=1/3及33.33%展示；触及上限的输入和覆盖已有结果目录均被拒绝。没有连接BI，不证明任意真实数据集完整或口径正确。
 

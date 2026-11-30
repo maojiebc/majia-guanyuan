@@ -4,7 +4,7 @@
 > 兼容 **Claude Code** · **OpenClaw** · **Codex** · **Hermes (gbrain)** 等所有支持 SKILL.md 的 agent 工具。
 > 60+ 张 ETL 创建/重构/修复 + 治理扫描 + 自定义图表注入排障的真实战场记录。
 
-[![Skill Version](https://img.shields.io/badge/skill-v3.5.3-blue)](./SKILL.md)
+[![Skill Version](https://img.shields.io/badge/skill-v3.5.4-blue)](./SKILL.md)
 [![GitHub Release](https://img.shields.io/github/v/release/maojiebc/majia-guanyuan?label=release&color=success)](https://github.com/maojiebc/majia-guanyuan/releases)
 [![skills.sh](https://skills.sh/b/maojiebc/majia-guanyuan)](https://skills.sh/maojiebc/majia-guanyuan)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -17,7 +17,7 @@
 [![BI](https://img.shields.io/badge/Guandata-BI_6.x_/_7.x-purple)](https://www.guandata.com/)
 
 **[English README](README.en.md)** · 中文文档 ↓
-**本次能力更新**：取数完成后，可以独立核对分块是否漏了、范围是否重叠、数据是否符合筛选，再生成验收报告和数字出处。见 [取数验收](references/extraction-evidence.md)。已对齐 guancli 1.0.66 / guanskill 0.1.46。详见 [兼容说明](references/official-cli-compatibility.md)。
+**本次能力更新**：取数完成后，可以独立核对分块是否漏了、范围是否重叠、数据是否符合筛选，再生成验收报告和数字出处。见 [取数验收](references/extraction-evidence.md)。已对齐 guancli 1.0.66 / guanskill 0.1.47。详见 [兼容说明](references/official-cli-compatibility.md)。
 
 
 **新增看板口径验收：** 把已有看板记录成可复查的口径档案，按页面默认筛选取原始值，再核对具体数据行和字段；公式或筛选变化会提示重新确认。两张真实看板只读对照，16 项正确断言通过、5 项错配断言被拒绝。见 [操作说明](references/dashboard-evidence.md) 和 [验证记录](docs/dashboard-evidence-validation.md)。感谢 [Jeremy 的 guanbi-agent-builder](https://github.com/JeremyWXL/guanbi-agent-builder) 提供档案与验收工作流思路，详见 [来源及许可](ATTRIBUTIONS.md)。
@@ -39,7 +39,7 @@ SQL 直查不可用时，先读受限取数手册。小结果汇总能留下数�
 - **💪 实战增益层（本 skill 主体）**：只攻官方 DSL/命令覆盖不到的硬骨头——3 大支柱：① **治理与引擎踩坑**（Part B ETL 整库治理判断 + 10 类引擎报错手册 + 双源审计 + B-17 全链路重写）② **前端注入与发布状态机**（Part C 既有页自定义图表注入排障 + Part C-12 HTML 应用化看板 descriptor patch + Part D v7 草稿-发布状态机绕过 + phoneLayout）③ **反向工程与方法论**（Part E SuperApp 开放应用反向工程 + AI-native ADS 数据架构方法论 + 餐饮 BI 公式实战库）。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/maojiebc/majia-guanyuan/main/docs/architecture.png" alt="majia-guanyuan v3.5.3 · 马甲实战版 架构图：官方全家桶路由层（guancli 1.0.73 查数 / guanvis 0.1.63 建卡发布截图 live / guanetl 0.1.46 ETL / guanwf 0.1.843 数据流 / guands 0.1.41 数据源 / guanmetric 0.1.24 指标写，6 件套）+ 本 skill 实战增益层 3 支柱——① 治理与引擎踩坑（Part B ETL 整库治理判断 + 10 类引擎报错手册 + 双源字段审计 + B-17 全链路重写/ExecPlan）② 前端注入与发布状态机（Part C 既有页自定义图表 HTML/JS 注入排障 + Part C-12 HTML 应用化看板 descriptor patch 联 dataView + Part D v7 草稿-发布状态机绕过 + customChart autoBootstrap + 移动端 phoneLayout ZIP inject）③ 反向工程与方法论（Part E SuperApp 开放应用反向工程 + form 历史兼容 + LLM 中转 ILLEGAL_JSON_RES 三路径解析 + AI-native ADS 设计方法论）" width="100%"/>
+  <img src="https://raw.githubusercontent.com/maojiebc/majia-guanyuan/main/docs/architecture.png" alt="majia-guanyuan v3.5.4 · 马甲实战版 架构图：官方全家桶路由层（guancli 1.0.77 查数 / guanvis 0.1.67 建卡发布截图 live / guanetl 0.1.47 ETL / guanwf 0.1.846 数据流 / guands 0.1.42 数据源 / guanmetric 0.1.25 指标写，6 件套）+ 本 skill 实战增益层 3 支柱——① 治理与引擎踩坑（Part B ETL 整库治理判断 + 10 类引擎报错手册 + 双源字段审计 + B-17 全链路重写/ExecPlan）② 前端注入与发布状态机（Part C 既有页自定义图表 HTML/JS 注入排障 + Part C-12 HTML 应用化看板 descriptor patch 联 dataView + Part D v7 草稿-发布状态机绕过 + customChart autoBootstrap + 移动端 phoneLayout ZIP inject）③ 反向工程与方法论（Part E SuperApp 开放应用反向工程 + form 历史兼容 + LLM 中转 ILLEGAL_JSON_RES 三路径解析 + AI-native ADS 设计方法论）" width="100%"/>
 </p>
 
 | 层 | 你想做 | 走 |
@@ -394,11 +394,12 @@ majia-guanyuan/
 
 ## 📋 版本记录
 
-**最新：V3.5.3** (2026-11-23) — 跟进官方 CLI 1.0.73，明确指标 TopN 排序、加速配置权限与嵌套标签页的验收规则。
+**最新：V3.5.4** (2026-11-30) — 跟进官方 CLI 1.0.77，更新本地分析结果读法、SQL 字段确认和页面发布状态核验。
+
+**V3.5.3** (2026-11-23) — 跟进官方 CLI 1.0.73，明确指标 TopN 排序、加速配置权限与嵌套标签页的验收规则。
 
 **V3.5.2** (2026-11-11) — 跟进官方 CLI1.0.72，补齐连续计算、自助取数字段选择和指标快照边界；[合成示例](examples/local-analysis-plan/README.md)已验证精确结果、输入上限和已有结果保护。
 
-**V3.5.1** (2026-11-02) — 参数默认值变化检测，每周兼容补丁独立推进。
 
 
 
