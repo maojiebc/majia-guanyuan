@@ -50,6 +50,8 @@ python3 scripts/dashboard_evidence.py diff \
 
 每次采样使用新的目录，避免失败后读到上次成功的文件。卡片数据强制 `--with-default-filters --page-id ... --value-format raw --precision -1 -f json -o ...`，直接读取明确的文件路径，不猜测 stdout 是否 JSON。官方 CLI 负责求值 FIRST_PICK、MAX 及级联选择器；解析后的筛选日志随证据保留。显式筛选覆盖同字段的默认条件，不能在报错后删掉条件重跑。
 
+从 1.0.79 起，官方 CLI 修复单个日期范围筛选器只应用一端的问题。页面保存了日期范围时，逐张核对实际生效的起止日期，和页面设置一起留证。需要复现浏览器临时选择的区间时，先确认目标卡片实际参数名，再用官方 `card preview` 分别传两个 `--dynamic-param` 并回读。当前采样脚本只接普通 `--filter`，遇到需要覆盖动态参数的卡片应使用官方命令。单端仍缺失或与目标范围不符时，先把范围记为待核，暂不对账。
+
 ## 验收用例
 
 `cases.json` 是数组。将相应卡片在 `samples.json` 中的 `scopeFingerprint` 原样填入；它绑定 profile、页面/卡片定义、默认筛选实际值、显式筛选、取数时刻及行数限制。每个用例必须有唯一 `id`，指定输出字段和能唯一定位数据行的条件。

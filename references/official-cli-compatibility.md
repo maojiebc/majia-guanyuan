@@ -1,20 +1,32 @@
 # 官方 CLI 更新兼容说明
 
-核验日期：2026-11-30（客户端日期）。适用于 majia-guanyuan v3.5.4。本轮核验官方发布包、随包 Skill、隔离安装的命令帮助和本地合成分析结果。
+核验日期：2026-12-07（客户端日期）。适用于 majia-guanyuan v3.5.5。本轮核验官方发布包、隔离安装的 Skill 和命令帮助，并使用合成日期范围验证本地对账证据。
 
 ## 当前版本与安装组合
 
 | 组件 | 上次审阅 | npm latest 及本次隔离安装 |
 |---|---|---|
-| guanskill | 0.1.56 | 0.1.60 |
-| guancli | 1.0.73 | 1.0.77 |
-| guanvis | 0.1.63 | 0.1.67 |
-| guanetl | 0.1.46 | 0.1.47 |
-| guanwf | 0.1.843 | 0.1.846 |
-| guands | 0.1.41 | 0.1.42 |
-| guanmetric | 0.1.24 | 0.1.25 |
+| guanskill | 0.1.60 | 0.1.62 |
+| guancli | 1.0.77 | 1.0.79 |
+| guanvis | 0.1.67 | 0.1.67 |
+| guanetl | 0.1.47 | 0.1.47 |
+| guanwf | 0.1.846 | 0.1.847 |
+| guands | 0.1.42 | 0.1.42 |
+| guanmetric | 0.1.25 | 0.1.25 |
 
-聚合包 0.1.60 固定的六个依赖与 npm latest 一致。机器基线见 [official-cli-baseline.json](official-cli-baseline.json)。官方变更记录见 [聚合包](https://unpkg.com/@guandata/guanskill@0.1.60/CHANGELOG.md)、[CLI](https://unpkg.com/@guandata/guancli@1.0.77/CHANGELOG.md)、[可视化](https://unpkg.com/@guandata/guanvis@0.1.67/CHANGELOG.md)、[ETL](https://unpkg.com/@guandata/guanetl@0.1.47/CHANGELOG.md)、[工作流](https://unpkg.com/@guandata/guanwf@0.1.846/CHANGELOG.md)、[数据集](https://unpkg.com/@guandata/guands@0.1.42/CHANGELOG.md)和[指标](https://unpkg.com/@guandata/guanmetric@0.1.25/CHANGELOG.md)。
+聚合包 0.1.62 固定的六个依赖与 npm latest 一致。机器基线见 [official-cli-baseline.json](official-cli-baseline.json)。本轮变更见官方[聚合包](https://unpkg.com/@guandata/guanskill@0.1.62/CHANGELOG.md)、[CLI](https://unpkg.com/@guandata/guancli@1.0.79/CHANGELOG.md)和[工作流](https://unpkg.com/@guandata/guanwf@0.1.847/CHANGELOG.md)。
+
+## 2026-12-07 更新
+
+**看板区间两端都要核。** 1.0.79 修复一个日期范围筛选器未能同时传入起止日期的问题。查询已保存的页面区间时用 `card preview --with-default-filters --page-id <pgId>`，在返回的筛选说明中核对目标卡片实际生效的两端。要复现浏览器临时区间，按实际参数名分别显式传两个 `--dynamic-param`，然后核对输出。两端不全、范围不符或不支持时保留问题，先暂停对账。当前本地采样脚本只接普通 `--filter`，动态参数覆盖交给官方命令。对账凭证绑定实际筛选，即使数值相同，换了日期范围也要重新核对。见[看板验收说明](dashboard-evidence.md)。
+
+**网关连接。** 1.0.78 更新了企业 BI 网关的连接兼容性。遇到原环境连接失败时，先在同一授权目标核实地址、登录身份和实际错误，再判断升级是否生效。网关可连接仍需分别核对数据读取权限和业务返回。
+
+**SQL 排版与首次保存恢复。** guanwf 0.1.847 会排版新建节点中可识别的单行 SQL，保留 SQL 源文件和原有手工排版。审阅导出差异时核对字段、条件、参数和执行引擎，再把纯排版差异归为无口径变化。上游还修复首次保存中断后误报数据流并发创建。发生中断时先只读回查原工作流、节点和输出，再决定是否恢复；若实际已保存或仍不清楚结果，保留原工作区与回执。
+
+本次安装的 0.1.847 提供 `guanwf export`，随包 Skill 提到的 `guanwf lite compile` 返回未知命令。现有流程继续用已核实的 export 入口。
+
+本轮没有连接生产 BI。日期范围回归使用合成筛选记录，验证本地证据会区分只改结束日期的情况。实际租户的联动效果、网关连接和保存恢复仍需在对应授权环境验收。附属项目 4.12.1 的主干提交未变。
 
 ## 2026-11-30 更新
 
