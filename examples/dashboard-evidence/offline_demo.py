@@ -15,12 +15,16 @@ FIXTURES = Path(__file__).resolve().parent
 class SyntheticCLI:
     profile = "synthetic-offline"
 
+    def __init__(self, end_date="2026-09-30"):
+        self.end_date = end_date
+
     def read_page(self, page_id):
         return ev.read_json(FIXTURES / "page.synthetic.json")
 
     def preview(self, card_id, page_id, output, filters, limit):
         ev.write_json(output, ev.read_json(FIXTURES / "rows.synthetic.json"))
-        return "已应用页面默认筛选: page=page-demo; 筛选: 门店名称 EQ 演示一店 [合成数据]"
+        return ("已应用页面默认筛选: page=page-demo; 筛选: 门店名称 EQ 演示一店; "
+                f"订单日期 BT 2026-09-01,{self.end_date} [合成数据]")
 
 
 def main():
@@ -41,8 +45,20 @@ def main():
                      {"where": {"门店名称": "另一演示店"}}, {"field": "missing-field"}]:
         case = copy.deepcopy(correct); case.update(mutation)
         negative.append(ev.verify_cases(samples, [case], output / "samples"))
+    changed_window = ev.collect_samples(snapshot, ["card-demo"], output / "changed-window",
+                                        SyntheticCLI(end_date="2026-09-29"))
+    changed_scope = changed_window["cards"][0]["scope"]
+    # Isolate the changed date range from the timestamp, which is also bound to the sample.
+    original_scope = samples["cards"][0]["scope"]
+    changed_window_fingerprint = ev.fingerprint({
+        **original_scope, "defaultFilterTrace": changed_scope["defaultFilterTrace"]})
+    date_window_changes_scope = changed_window_fingerprint != correct["scopeFingerprint"]
+    negative.append(ev.verify_cases(changed_window, [correct], output / "changed-window"))
     result = {"dataSource": "synthetic-offline-only", "positive": positive,
-              "negativeControls": negative, "passed": positive["passed"] and all(not item["passed"] for item in negative)}
+              "negativeControls": negative,
+              "dateWindowChangesScope": date_window_changes_scope,
+              "passed": (positive["passed"] and date_window_changes_scope
+                         and all(not item["passed"] for item in negative))}
     ev.write_json(output / "demo-results.json", result)
     print(f"Synthetic demo: {'passed' if result['passed'] else 'failed'}; {output / 'demo-results.json'}")
     return 0 if result["passed"] else 2
