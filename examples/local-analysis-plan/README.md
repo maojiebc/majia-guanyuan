@@ -1,6 +1,6 @@
 # 官方连续计算的离线示例
 
-使用官方 `guancli analyze pipeline`。全部输入均为合成数据，只读取本地文件。已用 1.0.77 复跑原 1.0.72 计划，两行汇总和相除的精确结果保持一致，交付回执改用新版格式。
+使用官方 `guancli analyze pipeline`。全部输入均为合成数据，只读取本地文件。已用 1.0.80 复跑，汇总与相除的精确结果和 1.0.77 一致。
 
 从仓库根目录执行，结果目录必须尚不存在且位于私有位置：
 
@@ -13,4 +13,4 @@ guancli analyze pipeline examples/local-analysis-plan/plan.json --output-dir /tm
 
 completeInput:true只是调用方声明，真实取数须另证来源范围、业务粒度、行数和分页完结。官方会拒绝已达到上限、非零offset或rowCount不符的完整表；不能靠该声明把样本变成全量。--validate不读取数据，计划通过不代表输入有效或口径正确。不得向CLI交入未受信任路径；宿主须先快照授权文件，连file回执指向的实际行文件也要一起处理。
 
-本轮使用 1.0.77 核对新版回执、同一份精确结果和已有结果目录保护。完整来源与限制见[官方兼容说明](../../references/official-cli-compatibility.md)。
+1.0.80 的小结果回执增加了可选的 `exactRows`。此例 Amount 附带 `exactDecimal: "0.3"`，Ratio 附带 `decimalApprox: "0.3333333333333333"`。继续计算时读取完整结果文件里的 3/10 与 1/3。完整来源与限制见[官方兼容说明](../../references/official-cli-compatibility.md)。
