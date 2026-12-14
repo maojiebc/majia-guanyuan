@@ -1,20 +1,34 @@
 # 官方 CLI 更新兼容说明
 
-核验日期：2026-12-07（客户端日期）。适用于 majia-guanyuan v3.5.5。本轮核验官方发布包、隔离安装的 Skill 和命令帮助，并使用合成日期范围验证本地对账证据。
+核验日期为 2026-12-14，适用于 majia-guanyuan v3.5.6。本轮核验官方发布包、隔离安装的 Skill 和命令帮助，并复跑合成本地分析计划。
 
 ## 当前版本与安装组合
 
 | 组件 | 上次审阅 | npm latest 及本次隔离安装 |
 |---|---|---|
-| guanskill | 0.1.60 | 0.1.62 |
-| guancli | 1.0.77 | 1.0.79 |
-| guanvis | 0.1.67 | 0.1.67 |
-| guanetl | 0.1.47 | 0.1.47 |
-| guanwf | 0.1.846 | 0.1.847 |
-| guands | 0.1.42 | 0.1.42 |
-| guanmetric | 0.1.25 | 0.1.25 |
+| guanskill | 0.1.62 | 0.1.63 |
+| guancli | 1.0.79 | 1.0.80 |
+| guanvis | 0.1.67 | 0.1.68 |
+| guanetl | 0.1.47 | 0.1.48 |
+| guanwf | 0.1.847 | 0.1.848 |
+| guands | 0.1.42 | 0.1.43 |
+| guanmetric | 0.1.25 | 0.1.26 |
 
-聚合包 0.1.62 固定的六个依赖与 npm latest 一致。机器基线见 [official-cli-baseline.json](official-cli-baseline.json)。本轮变更见官方[聚合包](https://unpkg.com/@guandata/guanskill@0.1.62/CHANGELOG.md)、[CLI](https://unpkg.com/@guandata/guancli@1.0.79/CHANGELOG.md)和[工作流](https://unpkg.com/@guandata/guanwf@0.1.847/CHANGELOG.md)。
+聚合包 0.1.63 固定的六个依赖与 npm latest 一致。机器基线见 [official-cli-baseline.json](official-cli-baseline.json)。官方变更见[聚合包](https://unpkg.com/@guandata/guanskill@0.1.63/CHANGELOG.md)、[CLI](https://unpkg.com/@guandata/guancli@1.0.80/CHANGELOG.md)、[可视化](https://unpkg.com/@guandata/guanvis@0.1.68/CHANGELOG.md)、[ETL](https://unpkg.com/@guandata/guanetl@0.1.48/CHANGELOG.md)、[工作流](https://unpkg.com/@guandata/guanwf@0.1.848/CHANGELOG.md)、[数据集](https://unpkg.com/@guandata/guands@0.1.43/CHANGELOG.md)和[指标](https://unpkg.com/@guandata/guanmetric@0.1.26/CHANGELOG.md)。
+
+## 2026-12-14 更新
+
+**先确认指标能否合在同一次查询。** 同主题且同粒度时可用重复的 `--metric-id`，先按原参数核对请求计划里的指标 ID、维度和条件，并确认目标 BI 支持 `multiMetricStrict`。跨主题或粒度不同的独立指标仍走 `batch-query`，逐项核验返回。多分支 OR 依赖 `strictFilterTree`。已绑定卡片的指标走多分支 OR 时须显式给出所需维度，并重核原卡片配置会用到的筛选和粒度。服务端不支持或严格校验失败时保留错误，禁止拆 OR 条件取数后相加，重叠条件可能重复计入。
+
+**公共维度枚举逐项读。** `metric dimension-values` 要求 BI 8.4.0 及以上，并以指标和公共维度 ID 查当前身份可见的值。逐维度检查 `status`、`count` 和页码。把 `NOT_APPLICABLE`（指标不使用该维度）、`OK` 且空页、以及请求失败分别记录。
+
+**卡片导出和原值分别核。** 官方 1.0.80 修复百分比与整数的导出格式，以及卡片预览漏用内置起止日期参数的问题。按同一张卡、同一对起止日期和同一字段比较原始值与展示值。例如原始比例 0.125 对应显示 12.5%，计算使用 0.125。导出文件保留展示格式，采样证据保留原始数值和实际生效的范围。没有拿到两端日期时先保留范围未知。
+
+**本地分析继续用精确文件。** `analyze pipeline --schema --compact` 可快速查看计划结构，`--validate` 只检查计划。小结果的新回执可能带 `exactRows`，有限小数可附 `exactDecimal`，循环小数可附 `decimalApprox`。后续计算仍从 `outputs[].resultFile` 读取完整文件的精确分数，并独立核对输入完整性。合成计划实测 3/10、1/3 和 33.33% 展示。
+
+**按实际对象验收保存和输出。** ETL 保存要比较已审核计划、SQL 定义和实际输入输出引用，保留库名、输出模式和绑定的数据集。工作流用只读 `guanwf instance outputs` 核现有实例的 Python 各输出，核数据集身份和写入模式。复杂报表工程导入逐项核子报表和数据视图所引用的数据集，部分失败先保留有效项及原模板。表单更新比较新增与已有字段身份，回读字段和行数。Excel 指标模板预检与生成的 Flow 都要核公式引用所指的指标，尤其是组合衍生指标。
+
+本轮核对官方发布包、隔离帮助和随包 Skill。实操只跑合成本地分析，实际卡片、指标查询、工作流、ETL 和迁移仍需在授权环境验收。附属项目 4.12.1 的主干提交未变。
 
 ## 2026-12-07 更新
 

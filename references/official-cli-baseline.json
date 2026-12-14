@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-07",
-  "skillVersion": "3.5.5",
+  "reviewedAt": "2026-12-14",
+  "skillVersion": "3.5.6",
   "packages": {
-    "@guandata/guanskill": "0.1.62",
-    "@guandata/guancli": "1.0.79",
-    "@guandata/guanvis": "0.1.67",
-    "@guandata/guanetl": "0.1.47",
-    "@guandata/guanwf": "0.1.847",
-    "@guandata/guands": "0.1.42",
-    "@guandata/guanmetric": "0.1.25"
+    "@guandata/guanskill": "0.1.63",
+    "@guandata/guancli": "1.0.80",
+    "@guandata/guanvis": "0.1.68",
+    "@guandata/guanetl": "0.1.48",
+    "@guandata/guanwf": "0.1.848",
+    "@guandata/guands": "0.1.43",
+    "@guandata/guanmetric": "0.1.26"
   },
   "aggregateDependencies": {
-    "@guandata/guands": "0.1.42",
-    "@guandata/guanwf": "0.1.847",
-    "@guandata/guancli": "1.0.79",
-    "@guandata/guanetl": "0.1.47",
-    "@guandata/guanvis": "0.1.67",
-    "@guandata/guanmetric": "0.1.25"
+    "@guandata/guands": "0.1.43",
+    "@guandata/guanwf": "0.1.848",
+    "@guandata/guancli": "1.0.80",
+    "@guandata/guanetl": "0.1.48",
+    "@guandata/guanvis": "0.1.68",
+    "@guandata/guanmetric": "0.1.26"
   },
   "verification": {
-    "aggregateRuntime": "Isolated 0.1.62 with exact six dependencies; 200 bundled files across seven official Skills match isolated Codex, CodeBuddy and WorkBuddy installs",
+    "aggregateRuntime": "Isolated 0.1.63 with exact six dependencies; 201 bundled files across seven official Skills match isolated Codex, CodeBuddy and WorkBuddy installs",
     "additionalReviewPackages": {},
     "productionBIRequests": 0,
-    "scope": "Verified scheduled detector receipt, official archives, isolated command help, and synthetic dashboard date-range evidence; documented guanwf lite compile unavailable in the installed CLI"
+    "scope": "Verified npm archive integrity, bundled Skills, isolated command help and exact rational output in the synthetic local analysis example"
   }
 }
