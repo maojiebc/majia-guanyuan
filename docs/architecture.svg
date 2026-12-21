@@ -32,10 +32,10 @@
   <text x="720" y="50" text-anchor="middle" font-size="30" font-weight="700" fill="#0f172a">观远 BI · 马甲实战版 · 全链路 Agent Skill</text>
   <g transform="translate(720, 64)">
     <rect x="-86" y="0" width="172" height="24" rx="12" fill="#0f172a"/>
-    <text x="0" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#fef3c7">v3.5.6  ·  2026-12-14</text>
+    <text x="0" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#fef3c7">v3.5.7  ·  2026-12-22</text>
   </g>
   <text x="720" y="112" text-anchor="middle" font-size="13.5" fill="#475569">官方全家桶之上的实战增益层　·　标准活路由官方，硬骨头落到本 skill 三支柱</text>
-  <text x="720" y="132" text-anchor="middle" font-size="11.5" fill="#94a3b8">取数交付：计划 → 串行分块 → 独立验收 → 数字出处　｜　聚合 0.1.63 / CLI 1.0.80 · 依赖已对齐</text>
+  <text x="720" y="132" text-anchor="middle" font-size="11.5" fill="#94a3b8">取数交付：计划 → 串行分块 → 独立验收 → 数字出处　｜　聚合 0.1.65 / CLI 1.0.81 · 依赖已对齐</text>
 
   <!-- ================= UPPER HALF: Official suite routing layer ================= -->
   <g transform="translate(55, 156)">
@@ -45,16 +45,16 @@
     <g transform="translate(0, 8)">
       <rect width="6" height="40" rx="3" fill="#3b82f6"/>
       <text x="24" y="22" font-size="16" font-weight="700" fill="#0f172a">官方全家桶 · 路由层</text>
-      <text x="24" y="40" font-size="11.5" fill="#64748b">标准活（查数 / 建卡 / ETL / 数据流 / 数据源 / 指标写 / 截图）一律向上路由给官方 6 件套</text>
+      <text x="24" y="40" font-size="11.5" fill="#64748b">标准活（查数 / 建卡 / ETL / 数据流 / 数据源 / 指标写 / 截图）一律向上路由给官方 7 件套</text>
     </g>
     <g transform="translate(1056, 14)">
       <rect width="258" height="40" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
       <text x="16" y="18" font-size="11" font-weight="700" fill="#2563eb">@guandata/guanskill</text>
-      <text x="16" y="33" font-size="10" fill="#64748b">一键聚合包 · install-skill 装齐 6 组件</text>
+      <text x="16" y="33" font-size="10" fill="#64748b">一键聚合包 · install-skill 装齐 7 组件</text>
     </g>
 
-    <!-- 6 official skill mini cards -->
-    <!-- width 162, height 124, top y=64, x = 20 / 246 / 471 / 697 / 922 / 1148 -->
+    <!-- Seven official components -->
+    <!-- width 162, height 124, top y=64, x = 20 / 210 / 400 / 590 / 780 / 970 / 1160 -->
 
     <!-- guancli -->
     <g transform="translate(20, 64)">
@@ -63,7 +63,7 @@
       <text x="14" y="32" font-size="13.5" font-weight="700" fill="#0f172a">guancli</text>
       <g transform="translate(96, 20)">
         <rect width="52" height="16" rx="8" fill="#eff6ff"/>
-        <text x="26" y="12" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563eb">1.0.80</text>
+        <text x="26" y="12" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563eb">1.0.81</text>
       </g>
       <text x="14" y="54" font-size="11" font-weight="600" fill="#334155">查数 · 只读中枢</text>
       <text x="14" y="74" font-size="10.5" fill="#64748b">ETL / dsId / page</text>
@@ -72,7 +72,7 @@
     </g>
 
     <!-- guanvis -->
-    <g transform="translate(246, 64)">
+    <g transform="translate(210, 64)">
       <rect width="162" height="124" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
       <rect width="162" height="6" rx="3" fill="#8b5cf6"/>
       <text x="14" y="32" font-size="13.5" font-weight="700" fill="#0f172a">guanvis</text>
@@ -87,7 +87,7 @@
     </g>
 
     <!-- guanetl -->
-    <g transform="translate(471, 64)">
+    <g transform="translate(400, 64)">
       <rect width="162" height="124" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
       <rect width="162" height="6" rx="3" fill="#10b981"/>
       <text x="14" y="32" font-size="13.5" font-weight="700" fill="#0f172a">guanetl</text>
@@ -102,13 +102,13 @@
     </g>
 
     <!-- guanwf -->
-    <g transform="translate(697, 64)">
+    <g transform="translate(590, 64)">
       <rect width="162" height="124" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
       <rect width="162" height="6" rx="3" fill="#10b981"/>
       <text x="14" y="32" font-size="13.5" font-weight="700" fill="#0f172a">guanwf</text>
       <g transform="translate(96, 20)">
         <rect width="52" height="16" rx="8" fill="#ecfdf5"/>
-        <text x="26" y="12" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">0.1.848</text>
+        <text x="26" y="12" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">0.1.849</text>
       </g>
       <text x="14" y="54" font-size="11" font-weight="600" fill="#334155">工作流 · 编排调度</text>
       <text x="14" y="74" font-size="10.5" fill="#64748b">workflow.go DSL</text>
@@ -117,7 +117,7 @@
     </g>
 
     <!-- guands -->
-    <g transform="translate(922, 64)">
+    <g transform="translate(780, 64)">
       <rect width="162" height="124" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
       <rect width="162" height="6" rx="3" fill="#0ea5e9"/>
       <text x="14" y="32" font-size="13.5" font-weight="700" fill="#0f172a">guands</text>
@@ -132,7 +132,7 @@
     </g>
 
     <!-- guanmetric (NEW · 2026-07-08 入桶) -->
-    <g transform="translate(1148, 64)">
+    <g transform="translate(970, 64)">
       <rect width="162" height="124" rx="10" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.5" filter="url(#shadow)"/>
       <rect width="162" height="6" rx="3" fill="url(#newBadge)"/>
       <text x="14" y="32" font-size="12.5" font-weight="700" fill="#0f172a">guanmetric</text>
@@ -148,6 +148,19 @@
       <text x="14" y="74" font-size="10.5" fill="#64748b">create / edit / delete</text>
       <text x="14" y="91" font-size="10.5" fill="#64748b">指标主题 · 公共维度</text>
       <text x="14" y="108" font-size="10.5" fill="#64748b">创建恢复 · 编辑保护</text>
+    </g>
+    <g transform="translate(1160, 64)">
+      <rect width="162" height="124" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+      <rect width="162" height="6" rx="3" fill="#2563eb"/>
+      <text x="14" y="32" font-size="12.5" font-weight="700" fill="#0f172a">guandataservice</text>
+      <g transform="translate(112, 20)">
+        <rect width="36" height="16" rx="8" fill="#eff6ff"/>
+        <text x="18" y="12" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563eb">0.1.0</text>
+      </g>
+      <text x="14" y="54" font-size="11" font-weight="600" fill="#334155">数据服务</text>
+      <text x="14" y="74" font-size="10.5" fill="#64748b">空间 · 业务库 · 服务函数</text>
+      <text x="14" y="91" font-size="10.5" fill="#64748b">任务 · Webhook</text>
+      <text x="14" y="108" font-size="10.5" fill="#64748b">按授权身份核对与交付</text>
     </g>
   </g>
 
@@ -175,7 +188,7 @@
     <text x="20" y="11" font-size="15" font-weight="700" fill="#0f172a">majia-guanyuan 实战增益层</text>
     <g transform="translate(248, -4)">
       <rect width="90" height="18" rx="9" fill="#0f172a"/>
-      <text x="45" y="13" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fef3c7">本 skill 3.5.6</text>
+      <text x="45" y="13" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fef3c7">本 skill 3.5.7</text>
     </g>
     <text x="354" y="11" font-size="11.5" fill="#64748b">官方 DSL / 命令覆盖不到的硬骨头 · 三大支柱</text>
   </g>

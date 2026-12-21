@@ -56,6 +56,17 @@ class UpstreamChecks(unittest.TestCase):
         self.assertEqual(result['status'], 'review_required')
         self.assertEqual(result['aggregateChanges'][0]['package'], '@guandata/guancli')
 
+    def test_previous_baseline_surfaces_new_data_service_package(self):
+        current = self.npm_current()
+        versions = {p: current[p]['version'] for p in check.LEGACY_PACKAGES}
+        pins = {p: current[check.PACKAGES[0]]['dependencies'][p] for p in check.LEGACY_PACKAGES[1:]}
+        result = check.compare(versions, current, pins)
+        self.assertEqual(result['status'], 'review_required')
+        self.assertEqual(result['changes'], [
+            {'package': '@guandata/guandataservice', 'reviewed': None, 'latest': '1.0.0'}])
+        self.assertEqual(result['downgrades'], [])
+        self.assertEqual(check.review_plan(current)['aggregatePackages']['@guandata/guandataservice'], '1.0.0')
+
     def test_version_is_read_only_from_frontmatter(self):
         self.assertEqual(check.builder_version('---\nversion: "4.8.2"\n---\n# v9.0.0'), '4.8.2')
         with self.assertRaises(ValueError):
@@ -79,6 +90,16 @@ class UpstreamChecks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check.fetch_builder(baseline)
             call.assert_not_called()
+
+    def test_builder_reads_skill_at_fixed_public_git_head(self):
+        sha = 'b' * 40
+        with patch.object(check.subprocess, 'run', return_value=check.subprocess.CompletedProcess(
+                [], 0, stdout=f'{sha}\trefs/heads/main\n')), \
+                patch.object(check.urllib.request, 'urlopen',
+                             return_value=io.BytesIO(b'---\nversion: 4.8.2\n---\n')) as raw:
+            self.assertEqual(check.fetch_builder(self.baseline()), {'commit': sha, 'version': '4.8.2'})
+        raw.assert_called_once_with(
+            f'https://raw.githubusercontent.com/JeremyWXL/guanbi-agent-builder/{sha}/SKILL.md', timeout=20)
 
     def test_github_failure_is_not_no_update_and_does_not_write_baselines(self):
         with tempfile.TemporaryDirectory() as directory:

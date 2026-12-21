@@ -56,6 +56,8 @@
 
 边界：结果碰到限制、列被精简或解析不确定时不得声称完整。
 
+工作流预览使用单独的契约。guanwf 0.1.849 的 `--limit` 控制展示。核对 `receivedRows`、`shownRows` 和截断提示，`completeness=unknown` 时保留未知。工作流预览的 `totalRows` 不作为返回行数或全量证明，见[官方 CLI 兼容说明](official-cli-compatibility.md)。
+
 首次可核记录：2026-10-08（某租户记录或官方帮助；新环境先确认）。
 
 ## 5. 数据集预览总数与样本数不同
