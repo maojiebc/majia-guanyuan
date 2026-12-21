@@ -139,4 +139,4 @@ guandataservice --help
 | `403` | 当前账号没有该页面、数据集或目录权限 | 停止重试，向管理员确认资源授权范围 |
 | `404` | 页面、卡片或数据集 ID 不存在（或填错环境） | 用 `guancli auth list` 核对是否连错环境，再用 `search` 重查 ID |
 | `500` | 观远服务端内部异常 | 立即停止写入重试，记录报错时间与请求参数联系平台排查 |
-| `execute-sql` 报 `5001` | 当前租户未开放或限制了 SQL 直查接口 | 普通看数改用 `guancli card preview` 或 `metric query`；若需对大表做受限分块抽取与不漏不重核验，可在腾讯 WorkBuddy 搜索《观远 BI · 马甲实战丨完整版》按受限取数专册处理 |
+| `execute-sql` 报 `5001` | 当前租户未开放或限制了 SQL 直查接口 | 普通看数改用 `guancli card preview` 或 `metric query`；若需对大表做受限分块抽取与不漏不重核验，可在腾讯 WorkBuddy 搜索《观远 BI · 马甲实战Pro》按受限取数专册处理 |
