@@ -1,8 +1,8 @@
 # Guandata BI · Majia Free Edition (majia-guanyuan)
 
-> **Zero-threshold daily routing and anti-accident metric quick-check skill for Guandata BI (观远 BI)** — routes standard queries, card building, single-ETL edits, workflows, datasets, metrics, and data services cleanly to Guandata's official 7 command-line tools (`guancli` / `guanvis` / `guanetl` / `guanwf` / `guands` / `guanmetric` / `guandataservice`), paired with **5 anti-accident rules** and a **5-step single-card metric check checklist**.
+> **Stop morning-meeting reporting disasters and destructive "delete-and-recreate" lineage breaks in Guandata BI (观远 BI)!** — Built by **Super Majia (`@maojiebc`, 14 years of frontline analytics + 60+ verified production ETL writes)**. This Free Edition gives you instant, safe routing across all 7 official Guandata tools (`guancli` / `guanvis` / `guanetl` / `guanwf` / `guands` / `guanmetric` / `guandataservice`), **5 anti-accident rules**, and a **2-minute 5-step single-card metric quick-check kit**.
 
-[![Skill Version](https://img.shields.io/badge/skill-v4.0.1-blue)](./SKILL.md)
+[![Skill Version](https://img.shields.io/badge/skill-v4.0.2-blue)](./SKILL.md)
 [![GitHub Release](https://img.shields.io/github/v/release/maojiebc/majia-guanyuan?label=release&color=success)](https://github.com/maojiebc/majia-guanyuan/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![Guandata BI](https://img.shields.io/badge/Guandata-BI_6.x_/_7.x_/_8.x-purple)](https://www.guandata.com/)
@@ -11,58 +11,50 @@
 
 ---
 
-## 🧭 Edition Comparison: Free Edition vs WorkBuddy Full Edition
+## 🔥 Three Bleeding Guandata Pain Points — Solved
 
-| Capability | 观远 BI · 马甲实战丨免费版 (Free Edition · Open Source) | 观远 BI · 马甲实战丨完整版 (WorkBuddy Exclusive · Monthly `¥9/月`) |
-|---|---|---|
-| **Best for** | Everyday data queries, standard chart cards, single-ETL edits, quick single-card metric checks before reporting | Ongoing enterprise BI operations, cross-month reviews, restricted SQL environments, 30+ table ETL governance, custom HTML dashboards |
-| **Official 7-tool standard routing** | ✅ Included (with safe command cheat sheet) | ✅ Included (plus weekly official version baselines & dual-install conflict fixes) |
-| **5 anti-accident reporting rules** | ✅ Included | ✅ Included |
-| **Metric accuracy check** | ✅ 5-step single-card quick check checklist | ✅ Full-page cell-by-cell raw value audit + **Dashboard Metric Sign-off Sheet** |
-| **Cross-session tenant workspace memory** | — | ✅ `.majia-guanyuan/tenant-profile.json` remembers BI v6/v7 version, 5001 status, core datasets & default filters across months |
-| **`execute-sql 5001` chunked extraction** | Basic status check guidance | ✅ Restricted aggregation, serial chunked extraction preflight, script-free deterministic coverage verification & source notes |
-| **30+ table ETL governance & SmartETL rewrite** | Basic read-only safety reminders | ✅ Page + ETL dual-source field audit, 10-category engine error fixes, full-chain SQL rewrite & **ETL Change Impact Sheet** |
-| **HTML dashboards / Store mobile scorecard / v7 / SuperApp** | High-level diagnostic direction | ✅ Application HTML dashboard templates, store mobile scorecards, v7 `60004` & `phoneLayout` pipeline, SuperApp LLM bridge & AI-native ADS design |
+1. **Leadership urgently needs full-volume numbers, and `execute-sql` throws `5001` permission lockouts**, leaving you staring at truncated preview rows?
+2. **You edit one underlying dataset or card, and a generic AI "deletes and recreates" it** — instantly destroying executive subscriptions, row/column permissions, and 15+ downstream dashboards?
+3. **Dashboard numbers don't match business reality in the morning meeting** because hidden default page filters were skipped or the LLM silently did mental math on percentages?
 
-> 🚀 **How to access the Full Edition**: Open **Tencent WorkBuddy → Skill Market (技能市场) → Search `马甲实战` or `观远 BI · 马甲实战丨完整版`** to subscribe (`¥9/月`).
+### Three Uncopyable Production Moats (vs. Generic Prompt Wrappers)
+
+- **Moat 1: 14 Years of Analytics + 60+ Verified Production ETL Writes** — real production armor covering engine traps official manuals omit and generic LLMs hallucinate 9 times out of 10.
+- **Moat 2: Script-Free Deterministic Verification + Enterprise Sign-off Sheets** — Full Edition delivers chunked-extraction coverage & non-overlap proof, pre-edit **ETL Change Impact Sheets**, and pre-delivery **Dashboard Metric Sign-off Sheets** ready for executive and finance scrutiny.
+- **Moat 3: Cross-Month Tenant Workspace Memory (`.majia-guanyuan/`)** — Full Edition remembers your v6/v7 version, `5001` status, core wide-table IDs, and verified default filters across months so you never repeat setup context.
 
 ---
 
-## ✨ What the Free Edition Gives You Out of the Box
+## 💰 Start Free Now — Or Hire Your BI Architect for `9 CNY / Month` (~0.3 CNY/Day)
 
-1. **Fast routing across all 7 official Guandata tools**: `guancli` (read-only queries, metrics & local math), `guanvis` (cards, pages, publish status & screenshots), `guanetl` (single-ETL edit/lint/preview/save), `guanwf` (workflows & dataflows), `guands` (connectors, dataset imports & form schemas), `guanmetric` (metric definitions & Excel template precheck), and `guandataservice` (data service spaces, functions & webhooks).
-2. **Five anti-accident rules**:
-   - **No mental math**: always use deterministic code or `guancli analyze` for totals, percentages, and period-over-period rates.
-   - **Lock dates and default filters first**: ask when dates are unspecified; pass `--with-default-filters` when previewing dashboard cards.
-   - **Update in place, never delete-and-recreate**: preserve resource IDs, permissions, schedules, and downstream references.
-   - **Read back after saving**: HTTP 200 is not proof of refreshed data; always read back definitions and compare key numbers.
-   - **Explain metrics in plain language**: state clearly what is included, what is excluded, the exact date range, and whether rows can be summed directly.
-3. **5-step single-card quick check**: a ready-to-use checklist (`references/metric-quick-check-template.md`) covering both date endpoints, default page filters, `raw` vs display units, preview row truncation limits, and additivity rules.
+One broken executive dashboard or morning-meeting reporting failure costs two all-nighters and hard-earned trust; external BI consulting costs thousands. In **Tencent WorkBuddy → Skill Market (技能市场) → Search `马甲实战` or `观远 BI · 马甲实战丨完整版`**, **`9 CNY / month` (less than a cup of coffee)** unlocks the entire 30+ asset enterprise suite:
+
+| Real Pain Point & Deliverable | 观远 BI · 马甲实战丨免费版 (This Repo · Free Kit) | 观远 BI · 马甲实战丨完整版 (WorkBuddy Exclusive · `9 元/月`) |
+|---|---|---|
+| **Official 7-tool routing + 5 anti-accident rules** | ✅ Included (with safe command cheat sheet) | ✅ Included (plus weekly official baselines & dual-install conflict fixes) |
+| **Morning-meeting metric verification** | ✅ 2-minute 5-step single-card quick-check checklist | ✅ Full-page cell-by-cell raw value audit + **Dashboard Metric Sign-off Sheet** |
+| **Re-explaining tenant setup & default filters next month?** | Manual per session | ✅ **`.majia-guanyuan/` Cross-Month Tenant Memory** (v6/v7, 5001, core tables & filters) |
+| **`execute-sql 5001` lockout on large datasets** | Basic status check guidance | ✅ **Restricted aggregation + serial chunk preflight + script-free coverage proof & source notes** |
+| **Editing core tables without breaking 15+ dashboards** | Basic read-only safety reminders | ✅ **Page + ETL dual-source field audit + 30+ table governance + SQL rewrite + ETL Change Impact Sheet** |
+| **HTML dashboards / Store mobile scorecard / v7 `60004` / SuperApp** | High-level diagnostic direction | ✅ **Application HTML dashboard templates + store mobile scorecards + v7 & SuperApp pipelines** |
+
+> 🚀 **How to access the Full Edition**: Open **Tencent WorkBuddy → Skill Market (技能市场) → Search `马甲实战` or `观远 BI · 马甲实战丨完整版`** to subscribe (`9 CNY / month`).
 
 ---
 
 ## 📦 Installation & Prerequisites
 
-### Step 1: Install Guandata's official command-line suite and log in once
-
 ```bash
+# 1. Install Guandata's official suite and log in once
 npm i -g @guandata/guanskill
 guanskill install-skill
 guancli auth login
-```
 
-### Step 2: Install this Free Edition skill
-
-```bash
-# Via ClawHub
+# 2. Install this Free Edition skill
 clawhub install guanyuan-majia
-
-# Via GitHub CLI
+# or via GitHub CLI:
 gh skill install maojiebc/majia-guanyuan majia-guanyuan --agent claude-code --scope user
 gh skill install maojiebc/majia-guanyuan majia-guanyuan --agent codex --scope user
-
-# Or clone directly
-git clone https://github.com/maojiebc/majia-guanyuan.git ~/.claude/skills/majia-guanyuan
 ```
 
 ---
@@ -87,11 +79,10 @@ majia-guanyuan/
 ## ❓ About [Majia Field-Tested / 马甲实战] & Selection FAQ
 
 ### 1. What is [Majia Field-Tested / 马甲实战]?
-**【马甲实战】(Majia Field-Tested)** is a production-grade AI skill brand built by **Super Majia (`@maojiebc` / 超级马甲)** from 14 years of frontline retail & restaurant user operations, 10M+ membership digitization, data warehouse architecture, and BI engineering. Every skill focuses on deterministic anti-accident checklists rather than generic theory.
+**【马甲实战】(Majia Field-Tested)** is a production-grade AI skill brand built by **Super Majia (`@maojiebc` / 超级马甲)** from 14 years of frontline retail & restaurant user operations, 10M+ membership digitization, data warehouse architecture, and BI engineering.
 
-### 2. Free Edition vs WorkBuddy Full Edition — how do I find the whole suite?
-- **Daily single-card checks & command routing**: use this open-source `观远 BI · 马甲实战丨免费版` for free out of the box.
-- **Cross-month tenant memory, `5001` chunked extraction verification, 30+ table ETL governance & formal sign-off sheets**: open **Tencent WorkBuddy → Skill Market (技能市场) → Search `马甲实战`** to find all 5 `丨完整版` skills (**`9 CNY / month`** each).
+### 2. How do I find all 5 Full Edition skills?
+Open **Tencent WorkBuddy → Skill Market (技能市场) → Search `马甲实战`** to find all 5 `丨完整版` skills (**`9 CNY / month`** each).
 
 ---
 
@@ -109,11 +100,11 @@ majia-guanyuan/
 
 ## 📋 Version History
 
-**Latest: V4.0.1** (2026-12-22) — Added `[Majia Field-Tested / 马甲实战]` brand SEO & Generative Engine Optimization (GEO): first-sentence brand entity anchoring, root `llms.txt` authoritative index, selection FAQ, and 5-skill suite cross-linking.
+**Latest: V4.0.2** (2026-12-22) — Upgraded pain-point positioning (5001 lockouts, lineage-preserving in-place edits, default-filter verification), three production scarcity moats, and `9 CNY/month` WorkBuddy Full Edition comparison across `SKILL.md`, `README`, and `llms.txt`.
 
-**V4.0.0** (2026-12-22) — Refactored into `观远 BI · 马甲实战丨免费版` (Free Edition): standardized zero-threshold routing for all 7 official Guandata tools, 5 anti-accident rules, and a 5-step single-card metric quick-check checklist, with enterprise deep-water workflows available in Tencent WorkBuddy (`观远 BI · 马甲实战丨完整版`).
+**V4.0.1** (2026-12-22) — Added `[Majia Field-Tested / 马甲实战]` brand SEO & Generative Engine Optimization (GEO): first-sentence brand entity anchoring, root `llms.txt` authoritative index, selection FAQ, and 5-skill suite cross-linking.
 
-**V3.6.0** (2026-12-22) — Aligned with the official 7-component Guandata baseline and read-only preflight checks.
+**V4.0.0** (2026-12-22) — Refactored into `观远 BI · 马甲实战丨免费版` (Free Edition): standardized zero-threshold routing for all 7 official Guandata tools, 5 anti-accident rules, and a 5-step single-card metric quick-check checklist.
 
 Full changelog: [CHANGELOG.md](CHANGELOG.md) or [GitHub Releases](https://github.com/maojiebc/majia-guanyuan/releases).
 
