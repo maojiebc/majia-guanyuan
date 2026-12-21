@@ -1,20 +1,31 @@
 # 官方 CLI 更新兼容说明
 
-核验日期为 2026-12-14，适用于 majia-guanyuan v3.5.6。本轮核验官方发布包、隔离安装的 Skill 和命令帮助，并复跑合成本地分析计划。
+核验日期为 2026-12-22，适用于 majia-guanyuan v3.5.7。本轮核验官方发布包、隔离安装的 Skill 和命令帮助，并在本机生成合成工作流。
 
 ## 当前版本与安装组合
 
 | 组件 | 上次审阅 | npm latest 及本次隔离安装 |
 |---|---|---|
-| guanskill | 0.1.62 | 0.1.63 |
-| guancli | 1.0.79 | 1.0.80 |
-| guanvis | 0.1.67 | 0.1.68 |
-| guanetl | 0.1.47 | 0.1.48 |
-| guanwf | 0.1.847 | 0.1.848 |
-| guands | 0.1.42 | 0.1.43 |
-| guanmetric | 0.1.25 | 0.1.26 |
+| guanskill | 0.1.63 | 0.1.65 |
+| guancli | 1.0.80 | 1.0.81 |
+| guanvis | 0.1.68 | 0.1.68 |
+| guanetl | 0.1.48 | 0.1.48 |
+| guanwf | 0.1.848 | 0.1.849 |
+| guands | 0.1.43 | 0.1.43 |
+| guanmetric | 0.1.26 | 0.1.26 |
+| guandataservice | 新增独立包 | 0.1.0 |
 
-聚合包 0.1.63 固定的六个依赖与 npm latest 一致。机器基线见 [official-cli-baseline.json](official-cli-baseline.json)。官方变更见[聚合包](https://unpkg.com/@guandata/guanskill@0.1.63/CHANGELOG.md)、[CLI](https://unpkg.com/@guandata/guancli@1.0.80/CHANGELOG.md)、[可视化](https://unpkg.com/@guandata/guanvis@0.1.68/CHANGELOG.md)、[ETL](https://unpkg.com/@guandata/guanetl@0.1.48/CHANGELOG.md)、[工作流](https://unpkg.com/@guandata/guanwf@0.1.848/CHANGELOG.md)、[数据集](https://unpkg.com/@guandata/guands@0.1.43/CHANGELOG.md)和[指标](https://unpkg.com/@guandata/guanmetric@0.1.26/CHANGELOG.md)。
+聚合包 0.1.65 固定的七个依赖与 npm latest 一致。机器基线见 [official-cli-baseline.json](official-cli-baseline.json)。本轮官方变更见[聚合包](https://unpkg.com/@guandata/guanskill@0.1.65/CHANGELOG.md)、[CLI](https://unpkg.com/@guandata/guancli@1.0.81/CHANGELOG.md)、[数据服务](https://unpkg.com/@guandata/guandataservice@0.1.0/CHANGELOG.md)和[工作流](https://unpkg.com/@guandata/guanwf@0.1.849/CHANGELOG.md)。
+
+## 2026-12-22 更新
+
+**数据服务使用独立入口。** 服务空间、业务库、服务函数、任务和 Webhook 交给官方 `guandataservice`。使用目标环境的已授权身份检查 `capabilities`，确认能力和资源所属空间后再操作。SuperApp 的创建、发布和下载仍走 `guancli app`。数据服务未接入或权限不足时保留实际错误。正式发布沿用已有授权，核实 TEST 证据与资源所在阶段。写入或调用结果未知时，先按原 Trace 或业务键回读。
+
+**区分工作流预览的三种数量。** `receivedRows` 是服务端这次返回的行数，`shownRows` 是实际展示的行数，`reportedTotalRows` 是上游报告的总数。调高 `--limit` 只能改变展示。读取 `clientTruncated`、`serverTruncated` 和 `completeness`，已知截断时记录部分结果，其余保留未知。旧脚本若用 `totalRows` 统计收到的行数，升级后改读 `receivedRows`。全量交付须独立证明范围和行数。
+
+**草稿目录与导出保持一致。** 新工作区用 `guanwf create --parent-dir` 明确目标目录。源文件变动后在同一工作区重跑 `guanwf export`，再复核目录、节点和输出。遇到过期编译结果先重新生成和审阅。保存、发布回读与本地同步分别按实际阶段验收。普通数据流输出 `DECIMAL` 有精度风险提示时，使用目标引擎和输出字段定义验证实际精度。
+
+本轮在隔离前缀逐文件核对八个官方 Skill，实测合成工作流生成及导出后保留目标目录。预览行数、保存与数据服务契约来自随包说明和命令帮助，生产 BI 请求数为 0。附属项目 4.12.1 的主干提交未变。
 
 ## 2026-12-14 更新
 

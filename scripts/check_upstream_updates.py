@@ -4,13 +4,16 @@ import argparse
 import concurrent.futures
 import json
 import re
+import subprocess
 import sys
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 PACKAGES = tuple('@guandata/' + n for n in
-                 ('guanskill', 'guancli', 'guanvis', 'guanetl', 'guanwf', 'guands', 'guanmetric'))
+                 ('guanskill', 'guancli', 'guanvis', 'guanetl', 'guanwf', 'guands',
+                  'guanmetric', 'guandataservice'))
+LEGACY_PACKAGES = PACKAGES[:-1]
 VERSION = re.compile(r'^[0-9]+\.[0-9]+\.[0-9]+$')
 COMMIT = re.compile(r'^[a-f0-9]{40}$')
 BUILDER_REPO = 'JeremyWXL/guanbi-agent-builder'
@@ -32,15 +35,14 @@ def fetch_builder(baseline):
             or not COMMIT.fullmatch(baseline.get('reviewedCommit', ''))
             or not VERSION.fullmatch(baseline.get('reviewedVersion', ''))):
         raise ValueError('Invalid reviewed builder baseline')
-    request = urllib.request.Request(
-        'https://api.github.com/repos/' + BUILDER_REPO + '/commits/main',
-        headers={'Accept': 'application/vnd.github+json',
-                 'User-Agent': 'majia-guanyuan-update-check/2'})
-    with urllib.request.urlopen(request, timeout=20) as response:
-        commit = json.load(response)
-    sha = commit.get('sha', '')
-    if not COMMIT.fullmatch(sha):
+    ref = 'refs/heads/main'
+    head = subprocess.run(
+        ['git', 'ls-remote', '--exit-code', 'https://github.com/' + BUILDER_REPO + '.git', ref],
+        check=True, capture_output=True, text=True, timeout=20)
+    fields = head.stdout.split()
+    if len(fields) != 2 or fields[1] != ref or not COMMIT.fullmatch(fields[0]):
         raise ValueError('Unexpected upstream commit')
+    sha = fields[0]
     # Read the version at the exact commit, never the moving branch.
     with urllib.request.urlopen('https://raw.githubusercontent.com/' + BUILDER_REPO
                                 + '/' + sha + '/SKILL.md', timeout=20) as response:
@@ -76,7 +78,7 @@ def review_plan(current):
     dependencies = current[PACKAGES[0]]['dependencies']
     if any(not isinstance(dependencies.get(p), str)
            or not VERSION.fullmatch(dependencies[p]) for p in PACKAGES[1:]):
-        raise ValueError('Aggregate must pin all six component versions exactly')
+        raise ValueError('Aggregate must pin all tracked component versions exactly')
     aggregate = {PACKAGES[0]: current[PACKAGES[0]]['version'],
                  **{p: dependencies[p] for p in PACKAGES[1:]}}
     additional = {p: current[p]['version'] for p in PACKAGES[1:]
@@ -86,8 +88,8 @@ def review_plan(current):
 
 
 def compare(baseline, current, reviewed_aggregate=None):
-    changes = [{'package': p, 'reviewed': baseline[p], 'latest': current[p]['version']}
-               for p in PACKAGES if baseline[p] != current[p]['version']]
+    changes = [{'package': p, 'reviewed': baseline.get(p), 'latest': current[p]['version']}
+               for p in PACKAGES if baseline.get(p) != current[p]['version']]
     dependencies = current[PACKAGES[0]]['dependencies']
     mismatches = [{'package': p, 'aggregate': dependencies.get(p), 'latest': current[p]['version']}
                   for p in PACKAGES[1:] if dependencies.get(p) != current[p]['version']]
@@ -96,7 +98,7 @@ def compare(baseline, current, reviewed_aggregate=None):
         for p in PACKAGES[1:] if reviewed_aggregate.get(p) != dependencies.get(p)]
     unreviewed_lag = bool(mismatches) and reviewed_aggregate != {
         p: dependencies.get(p) for p in PACKAGES[1:]}
-    downgrades = [c['package'] for c in changes if
+    downgrades = [c['package'] for c in changes if c['reviewed'] is not None and
                   tuple(map(int, c['latest'].split('.'))) < tuple(map(int, c['reviewed'].split('.')))]
     return {'status': 'review_required' if changes or aggregate_changes or unreviewed_lag else 'unchanged',
             'changes': changes, 'aggregateMismatches': mismatches,
@@ -112,12 +114,12 @@ def main():
     try:
         baseline = json.loads(args.baseline.read_text())
         versions = baseline['packages']
-        if baseline.get('schemaVersion') != 1 or set(versions) != set(PACKAGES):
+        if baseline.get('schemaVersion') != 1 or set(versions) not in (set(PACKAGES), set(LEGACY_PACKAGES)):
             raise ValueError('Invalid reviewed baseline schema or package set')
         if not all(isinstance(v, str) and VERSION.fullmatch(v) for v in versions.values()):
             raise ValueError('Invalid reviewed baseline version')
         reviewed_aggregate = baseline.get('aggregateDependencies')
-        if reviewed_aggregate is not None and (set(reviewed_aggregate) != set(PACKAGES[1:])
+        if reviewed_aggregate is not None and (set(reviewed_aggregate) != set(versions) - {PACKAGES[0]}
                 or not all(isinstance(v, str) and VERSION.fullmatch(v)
                            for v in reviewed_aggregate.values())):
             raise ValueError('Invalid reviewed aggregate dependency set')
