@@ -13,7 +13,7 @@ A Claude Code Skill for **Guandata BI (观远 BI)** — a tool-agnostic agent sk
 
 Current structure — a router layer plus the hard-bone Parts:
 - **🧭 Router layer** — standard query/card/ETL/dataset CRUD routed to the official family (`guancli` / `guanvis` / `guanetl` / `guanwf` / `guands` / `guanmetric`)
-- **Restricted queries** — SQL unavailable, aggregate provenance, counted serial chunks and unknown-request holds; see `references/restricted-query-playbook.md` and `references/bounded-extraction.md`. Normal calls still use official CLI.
+- **Restricted queries** — SQL unavailable, aggregate provenance, counted serial chunks, local preflight and unknown-request holds; see `references/restricted-query-playbook.md` and `references/bounded-extraction.md`. Normal calls still use official CLI.
 - **Dashboard evidence** — local draft definitions, official read-only scoped card samples, row/field assertions and definition-change detection; see `references/dashboard-evidence.md`.
 - **Part B** — ETL governance, write, delete (incl. SmartETL full-chain rewrite methodology and ExecPlan workflow)
 - **Part C** — Custom chart HTML/CSS/JS injection & debugging on existing pages
@@ -42,7 +42,7 @@ Before performing any work in this repo, always:
 | Hermes / gbrain | `<workspace>/skills/majia-guanyuan/` | `SKILL.md` (this `AGENTS.md` serves as the resolver pointer) |
 | Other agents | Anywhere; see `manifest.json` and `SKILL.md` frontmatter | `SKILL.md` |
 
-The `SKILL.md` frontmatter (`name: majia-guanyuan`, `description: ...`, `metadata.version: "3.5.7"`) is the universal handshake every agent should parse.
+The `SKILL.md` frontmatter (`name: majia-guanyuan`, `description: ...`, `metadata.version: "3.6.0"`) is the universal handshake every agent should parse.
 
 ## Hard rules (do not violate)
 
@@ -73,6 +73,7 @@ The `SKILL.md` frontmatter (`name: majia-guanyuan`, `description: ...`, `metadat
     scripts/
       readonly_query.py        ← Closed official command grammar, process-group cleanup and local locks.
       etl_preview_aggregate.py ← Small SQL preview results and provenance; approved sandbox only.
+      extraction_preflight.py ← Read-only local plan, locks, storage, ledger and chunk verification.
       bounded_extract.py      ← Counted serial chunks, split, ledger and guarded recovery.
       extraction_evidence.py  ← Independent local coverage/scope/hash acceptance and source notes.
       inject_phone_layout.py  ← Part D mobile phoneLayout ZIP-inject helper (stdlib only).

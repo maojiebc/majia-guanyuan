@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reviewedAt": "2026-12-22",
-  "skillVersion": "3.5.7",
+  "skillVersion": "3.6.0",
   "packages": {
     "@guandata/guanskill": "0.1.65",
     "@guandata/guancli": "1.0.81",
