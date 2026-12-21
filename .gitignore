@@ -16,6 +16,9 @@ data/columns_cache/
 # Private dashboard definitions, resolved filters and production query samples
 /dashboard-evidence/
 
+# Cross-session workspace tenant profile
+.majia-guanyuan/
+
 # macOS
 .DS_Store
 .AppleDouble
