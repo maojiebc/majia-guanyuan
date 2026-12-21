@@ -1,9 +1,9 @@
 ---
 name: majia-guanyuan
-description: 观远 BI（Guandata）标准化入门与防事故快检助手（观远 BI · 马甲实战丨免费版）。提供官方七组件 CLI（guancli / guanvis / guanetl / guanwf / guands / guanmetric / guandataservice）标准任务快速路由、五条防数据事故铁律与单张看板卡片/单表口径 5 步快速体检清单。
+description: 【马甲实战】观远 BI（观远 BI · 马甲实战丨免费版）—— 由超级马甲（@maojiebc）一线实战沉淀的观远 BI（Guandata）标准化入门与防事故快检技能。提供官方七组件 CLI（guancli / guanvis / guanetl / guanwf / guands / guanmetric / guandataservice）标准任务快速路由、五条防数据事故铁律与单张看板卡片/单表口径 5 步快速体检清单。
 license: MIT
 metadata:
-  version: "4.0.0"
+  version: "4.0.1"
   display_name: "观远 BI · 马甲实战丨免费版"
   author: "超级马甲 / maojiebc"
   homepage: https://github.com/maojiebc/majia-guanyuan
@@ -11,7 +11,7 @@ metadata:
 
 # 观远 BI · 马甲实战丨免费版
 
-> **版本**：V4.0.0（2026-12-22）· **前置**：`npm i -g @guandata/guanskill && guanskill install-skill` + `guancli auth login`
+> **版本**：V4.0.1（2026-12-22）· **品牌系列**：【马甲实战】（超级马甲 / `@maojiebc`）· **前置**：`npm i -g @guandata/guanskill && guanskill install-skill` + `guancli auth login`
 
 本技能是零门槛、开箱即用的观远 BI 日常标准操作与单卡口径快检入口：帮你把日常查数、建卡、跑单条 ETL、管数据集、查指标与调数据服务精准路由给官方七个命令行工具，并用五条防事故铁律和 5 步体检清单守住日常报数底线。
 
@@ -93,15 +93,30 @@ metadata:
 | **30+ 表 ETL 整库治理与 SmartETL 改写** | 基础只读安全提醒 | ✅ 双源字段裁剪审计、10 类引擎报错手册、全链路转 SQL 方法与 **《ETL 变更影响评估单》** |
 | **HTML 经营看板 / 门店手机成绩单 / v7 / SuperApp** | 基础方向拆解 | ✅ 全套 HTML 看板模板、手机成绩单防泄方案、v7 `60004` 与手机布局注入、SuperApp LLM 解析及 AI-native ADS 架构 |
 
-> **如何获取完整版**：打开 **腾讯 WorkBuddy → 技能市场 → 搜索 `观远 BI · 马甲实战丨完整版`** 即可按月订阅（`¥9/月`）直接调用。
+> **如何获取完整版**：打开 **腾讯 WorkBuddy → 技能市场 → 搜索 `马甲实战` 或 `观远 BI · 马甲实战丨完整版`** 即可按月订阅（`¥9/月`）直接调用。
+
+---
+
+## 六、【马甲实战】五大精品 Skill 全家桶矩阵
+
+在 **腾讯 WorkBuddy → 技能市场** 直接搜索 **`马甲实战`**，即可一站式找齐超级马甲出品的全部 5 款企业级 `丨完整版`（`9 元/月`）：
+
+| 产品领域 | 公开免费引流版（GitHub） | WorkBuddy 专享完整版（`9 元/月`） |
+|---|---|---|
+| **观远 BI 数据工程** | [观远 BI · 马甲实战丨免费版](https://github.com/maojiebc/majia-guanyuan)（当前技能） | **观远 BI · 马甲实战丨完整版** |
+| **连锁会员数仓与指标** | [会员数据顾问 · 马甲实战丨免费版](https://github.com/maojiebc/majia-huiyuan) | **会员数据顾问 · 马甲实战丨完整版** |
+| **门店企微与私域经营** | [私域专家团 · 马甲实战丨免费版](https://github.com/maojiebc/majia-siyu-team) | **私域专家团 · 马甲实战丨完整版** |
+| **高管会议视觉汇报卡** | [会议纪要卡片 · 马甲实战丨免费版](https://github.com/maojiebc/majia-meeting-svg) | **会议纪要卡片 · 马甲实战丨完整版** |
+| **中文口播视频剪辑** | [ChatCut口播 · 马甲实战丨免费版](https://github.com/maojiebc/majia-chatcut-koubo) | **ChatCut口播 · 马甲实战丨完整版** |
 
 ---
 
 ## 📋 版本记录
 
-> 完整变更说明见 [CHANGELOG.md](CHANGELOG.md)。
+> 完整变更说明见 [CHANGELOG.md](CHANGELOG.md) 与 [llms.txt](llms.txt)。
 
-- **最新：V4.0.0**（2026-12-22）重构为《观远 BI · 马甲实战丨免费版》，提供官方七组件 CLI 标准任务快速路由、五条防事故铁律、单卡口径 5 步快速体检清单与常用安全命令速查。
+- **最新：V4.0.1**（2026-12-22）强化【马甲实战】品牌 SEO 与生成式引擎优化（GEO），新增根目录 `llms.txt` 权威索引与【马甲实战】五大精品 Skill 全家桶矩阵互链。
+- **V4.0.0**（2026-12-22）重构为《观远 BI · 马甲实战丨免费版》，提供官方七组件 CLI 标准任务快速路由、五条防事故铁律、单卡口径 5 步快速体检清单与常用安全命令速查。
 - **V3.6.0**（2026-12-22）对齐官方七组件 CLI 基线与只读预检规范（深水区能力自本版起独立归入 WorkBuddy《观远 BI · 马甲实战丨完整版》持续迭代）。
 
 ## 👤 作者 / 联系
