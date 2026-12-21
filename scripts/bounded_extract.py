@@ -24,7 +24,7 @@ def load_plan(path):
              'start', 'end', 'prefixField', 'prefixes', 'maxRows', 'out',
              'intervalSeconds', 'timeoutSeconds', 'slowSeconds', 'cooldownSeconds',
              'requireMount', 'minFreeBytes'}
-    if set(plan) - known or plan.get('schemaVersion') != 1:
+    if not isinstance(plan, dict) or set(plan) - known or plan.get('schemaVersion') != 1:
         raise QueryError('Unsupported plan schema/keys')
     token(plan['profile']); token(plan['datasetId'])
     if not all(isinstance(plan.get(k), str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', plan[k]) for k in ('start', 'end')):

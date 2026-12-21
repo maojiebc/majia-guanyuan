@@ -8,6 +8,10 @@
 
 ## 计划与执行
 
+开始或续跑前可先运行 `python3 scripts/extraction_preflight.py --plan /private/path/plan.json`。它检查本机计划、已有锁和在途标记、可用空间、账本状态以及已完成数据块的哈希。检查期间不会发送 BI 请求，也不会写入输出目录或账本。
+
+返回 `localStatus=blocked` 时，根据 `reasons` 处理已有阻碍。返回 `unknown` 时，先核实报告中读不懂的计划、标记或账本。两种情况都退出 2。返回 `clear` 时退出 0，表示本次本机检查未发现阻碍。`serverStatus` 始终为 `unknown`，需另外检查同账号任务与已知未决请求。实际运行仍由执行器获取串行锁并重新检查空间和在途标记。
+
 以下为合成配置。实际计划和输出放仓库外私有目录；仓库内仅允许已被 gitignore 排除的目录。
 
 ```json
