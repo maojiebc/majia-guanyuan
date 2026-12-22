@@ -1,5 +1,7 @@
 # Guandata BI · Majia Free (majia-guanyuan)
 
+<p><img src="assets/icon-squircle.svg" alt="观远 BI · 马甲实战Free" width="80"></p>
+
 > **Stop morning-meeting reporting disasters and destructive "delete-and-recreate" lineage breaks in Guandata BI (观远 BI)!** — Built by **Super Majia (`@maojiebc`, 14 years of frontline analytics + 60+ verified production ETL writes)**. **`观远 BI · 马甲实战Free` (`Guandata BI · Majia Free`)** gives you instant, safe routing across all 7 official Guandata tools (`guancli` / `guanvis` / `guanetl` / `guanwf` / `guands` / `guanmetric` / `guandataservice`), **5 anti-accident rules**, and a **2-minute 5-step single-card metric quick-check kit**.
 
 [![Skill Version](https://img.shields.io/badge/skill-v4.0.3-blue)](./SKILL.md)

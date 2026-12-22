@@ -1,5 +1,7 @@
 # 观远 BI · 马甲实战Free（majia-guanyuan）
 
+<p><img src="assets/icon-squircle.svg" alt="观远 BI · 马甲实战Free" width="80"></p>
+
 > **拒绝早会报数社死与 AI 删卡炸毁下游看板！** —— 由 **超级马甲（`@maojiebc`，14 年一线商业分析 + 60+ 张生产写入实证）** 沉淀的「观远生产防弹衣」。`观远 BI · 马甲实战Free`（`Guandata BI · Majia Free`）零门槛帮你一秒选对观远官方七个工具（`guancli` / `guanvis` / `guanetl` / `guanwf` / `guands` / `guanmetric` / `guandataservice`），内置**五条防数据事故铁律**与 **2 分钟单张卡片口径 5 步快速体检急救包**。
 
 [![Skill Version](https://img.shields.io/badge/skill-v4.0.3-blue)](./SKILL.md)
